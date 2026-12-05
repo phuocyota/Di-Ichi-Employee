@@ -27,3 +27,7 @@ AGENTS.md
 CLAUDE.md
 SESSION_SUMMARY.md
 yarn.lock
+
+# pnpm trên server (sinh từ package-lock.json khi deploy)
+pnpm-lock.yaml
+pnpm-workspace.yaml
