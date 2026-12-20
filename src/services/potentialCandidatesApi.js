@@ -148,3 +148,19 @@ export const createPotentialCandidateAppointment = async (candidateId, appointme
   )
   return unwrapData(response)
 }
+
+export const getPotentialCandidateClassOptions = async (candidateId, signal) => {
+  const response = await api.get(
+    `/potential-candidates/${encodeURIComponent(candidateId)}/class-options`,
+    { signal },
+  )
+  return unwrapData(response)
+}
+
+export const convertPotentialCandidate = async (candidateId, { classId, enrolledAt, email }) => {
+  const response = await api.post(
+    `/potential-candidates/${encodeURIComponent(candidateId)}/convert`,
+    { classId, enrolledAt, email: email.trim() },
+  )
+  return unwrapData(response)
+}

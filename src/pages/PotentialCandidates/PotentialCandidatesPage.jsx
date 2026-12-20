@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
+import { PotentialCandidateConvertModal } from '../../components/PotentialCandidates/PotentialCandidateConvertModal.jsx'
 import { PotentialCandidateDetailModal } from '../../components/PotentialCandidates/PotentialCandidateDetailModal.jsx'
 import { PotentialCandidateForm } from '../../components/PotentialCandidates/PotentialCandidateForm.jsx'
 import { PotentialCandidatesHeader } from '../../components/PotentialCandidates/PotentialCandidatesHeader.jsx'
@@ -14,6 +15,7 @@ import {
   emptyCandidateAppointmentForm,
   emptyCandidateForm,
 } from '../../datas/potentialCandidatesData.js'
+import { getCurrentUser } from '../../services/authSession.js'
 import { createAppointment } from '../../services/appointmentsApi.js'
 import { useResourceUpdates } from '../../services/realtime.js'
 import {
@@ -227,6 +229,7 @@ export const PotentialCandidatesPage = () => {
   const [appointmentDateTo, setAppointmentDateTo] = useState('')
   const [selectedOverviewStage, setSelectedOverviewStage] = useState(leadStageId)
   const [editingCandidateId, setEditingCandidateId] = useState(null)
+  const [convertingCandidate, setConvertingCandidate] = useState(null)
   const [selectedCandidate, setSelectedCandidate] = useState(null)
   const [showForm, setShowForm] = useState(false)
   const [candidateForm, setCandidateForm] = useState(emptyCandidateForm)
@@ -457,6 +460,21 @@ export const PotentialCandidatesPage = () => {
     setShowForm(true)
   })
 
+  const user = getCurrentUser()
+  const canConvert = (candidate) => candidate.status === 'trial' && (
+    user?.userType === 'ADMIN' || (
+      user?.userType === 'KINH_DOANH' && user.userId &&
+      (candidate.assignedSaleUserId === user.userId || candidate.createdBy === user.userId)
+    )
+  )
+
+  const handleConverted = (student) => {
+    toast.success(t('Đã chuyển {{name}} thành học viên ({{code}})', { name: convertingCandidate.name, code: student.code }))
+    setConvertingCandidate(null)
+    setSelectedCandidate(null)
+    reloadCandidates()
+  }
+
   const handleDeleteCandidate = async (candidate) => {
     if (!window.confirm(t('Xóa ứng viên {{name}}?', { name: candidate.name }))) return
 
@@ -533,8 +551,19 @@ export const PotentialCandidatesPage = () => {
         />
       )}
 
-      {selectedCandidate && (
-        <PotentialCandidateDetailModal candidate={selectedCandidate} onClose={() => setSelectedCandidate(null)} />
+      {convertingCandidate ? (
+        <PotentialCandidateConvertModal
+          candidate={convertingCandidate}
+          getApiErrorMessage={getApiErrorMessage}
+          onClose={() => setConvertingCandidate(null)}
+          onConverted={handleConverted}
+        />
+      ) : selectedCandidate && (
+        <PotentialCandidateDetailModal
+          candidate={selectedCandidate}
+          onClose={() => setSelectedCandidate(null)}
+          onConvert={canConvert(selectedCandidate) ? setConvertingCandidate : undefined}
+        />
       )}
 
       {isLoading ? (
@@ -544,6 +573,8 @@ export const PotentialCandidatesPage = () => {
       ) : visibleCandidates.length ? (
         <PotentialCandidatesTable
           candidates={visibleCandidates}
+          canConvert={canConvert}
+          onConvert={setConvertingCandidate}
           onDelete={handleDeleteCandidate}
           onEdit={handleEditCandidate}
           onView={(candidate) => loadCandidateDetail(candidate, setSelectedCandidate)}

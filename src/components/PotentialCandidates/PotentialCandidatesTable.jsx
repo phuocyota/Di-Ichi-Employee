@@ -1,10 +1,10 @@
-import { Eye, Pencil, Trash2 } from 'lucide-react'
+import { Eye, GraduationCap, Pencil, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '../Common/Badge.jsx'
 import { DataTable } from '../Common/DataTable.jsx'
 import { candidateStatusTone } from '../../datas/potentialCandidatesData.js'
 
-export const PotentialCandidatesTable = ({ candidates, onDelete, onEdit, onView, rowNumberOffset = 0 }) => {
+export const PotentialCandidatesTable = ({ candidates, canConvert, onConvert, onDelete, onEdit, onView, rowNumberOffset = 0 }) => {
   const { t } = useTranslation()
   const columns = [
     { header: 'STT', cell: ({ row }) => rowNumberOffset + row.index + 1 },
@@ -37,13 +37,18 @@ export const PotentialCandidatesTable = ({ candidates, onDelete, onEdit, onView,
     {
       header: 'Thao tác',
       cell: ({ row }) => (
-        <div className="flex min-w-28 items-center gap-1">
+        <div className="flex min-w-max items-center gap-1">
           <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onView(row.original)} aria-label={t('Xem ứng viên')}>
             <Eye size={16} />
           </button>
           <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onEdit(row.original)} aria-label={t('Sửa ứng viên')}>
             <Pencil size={16} />
           </button>
+          {canConvert(row.original) && (
+            <button className="grid h-8 w-8 place-items-center rounded-lg text-orange-600 transition hover:bg-orange-50" type="button" onClick={() => onConvert(row.original)} aria-label={t('Chuyển thành học viên')} title={t('Chuyển thành học viên')}>
+              <GraduationCap size={16} />
+            </button>
+          )}
           <button className="grid h-8 w-8 place-items-center rounded-lg text-rose-500 transition hover:bg-rose-50 hover:text-rose-700" type="button" onClick={() => onDelete(row.original)} aria-label={t('Xóa ứng viên')}>
             <Trash2 size={16} />
           </button>

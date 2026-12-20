@@ -1,15 +1,17 @@
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Badge } from '../Common/Badge.jsx'
 import { Button } from '../Common/Button.jsx'
 import { candidateStatusLabels, candidateStatusTone } from '../../datas/potentialCandidatesData.js'
 
-export const PotentialCandidateDetailModal = ({ candidate, onClose }) => {
+export const PotentialCandidateDetailModal = ({ candidate, onClose, onConvert }) => {
+  const { t } = useTranslation()
   if (!candidate) return null
 
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/20 p-4">
       <button className="absolute inset-0 cursor-default" type="button" onClick={onClose} aria-label="Đóng popup xem ứng viên" />
-      <section className="relative z-10 w-full max-w-4xl overflow-hidden rounded-lg border border-orange-100 bg-white shadow-2xl shadow-slate-950/20">
+      <section className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-orange-100 bg-white shadow-2xl shadow-slate-950/20">
         <div className="flex items-start justify-between gap-4 border-b border-orange-100 px-5 py-4">
           <div>
             <p className="text-sm font-bold text-orange-600">Chi tiết ứng viên</p>
@@ -48,6 +50,11 @@ export const PotentialCandidateDetailModal = ({ candidate, onClose }) => {
           <Info label="Học phí" value={candidate.registrationTuition} />
           <Info label="Ghi chú đăng ký" value={candidate.registrationNote} />
         </div>
+        {onConvert && (
+          <div className="flex justify-end border-t border-orange-100 px-5 py-4">
+            <Button type="button" onClick={() => onConvert(candidate)}>{t('Chuyển thành học viên')}</Button>
+          </div>
+        )}
       </section>
     </div>
   )
