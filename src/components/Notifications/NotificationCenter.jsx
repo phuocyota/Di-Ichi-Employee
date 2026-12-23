@@ -81,7 +81,7 @@ export const NotificationCenter = () => {
       >
         <Bell size={19} />
         {unreadCount > 0 && (
-          <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-semibold leading-none text-white ring-2 ring-white">
+          <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[12px] font-semibold leading-none text-white ring-2 ring-white">
             {unreadCount}
           </span>
         )}
