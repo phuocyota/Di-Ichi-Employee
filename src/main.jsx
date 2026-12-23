@@ -5,6 +5,7 @@ import './i18n/index.js'
 import './styles/global.css'
 import App from './App.jsx'
 import './styles/motion.css'
+import './styles/colors.css'
 import { consumeSsoHandoff } from './services/ssoHandoff.js'
 
 consumeSsoHandoff()

@@ -101,7 +101,7 @@ export const ClassesPage = () => {
           <button
             className={cn(
               'inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-semibold transition',
-              viewMode === 'table' ? 'bg-brand text-brand-navy shadow-sm' : 'text-slate-600 hover:bg-brand-soft hover:text-brand-ink',
+              viewMode === 'table' ? 'bg-brand text-white shadow-sm' : 'text-slate-600 hover:bg-brand-soft hover:text-brand-ink',
             )}
             type="button"
             onClick={() => setViewMode('table')}
@@ -114,7 +114,7 @@ export const ClassesPage = () => {
           <button
             className={cn(
               'inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-semibold transition',
-              viewMode === 'card' ? 'bg-brand text-brand-navy shadow-sm' : 'text-slate-600 hover:bg-brand-soft hover:text-brand-ink',
+              viewMode === 'card' ? 'bg-brand text-white shadow-sm' : 'text-slate-600 hover:bg-brand-soft hover:text-brand-ink',
             )}
             type="button"
             onClick={() => setViewMode('card')}

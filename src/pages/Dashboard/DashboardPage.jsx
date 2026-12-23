@@ -145,7 +145,7 @@ export const DashboardPage = () => {
       ) : errorMessage ? (
         <div className="rounded-lg border border-rose-200 bg-white px-5 py-12 text-center">
           <p className="text-sm font-semibold text-rose-700">{errorMessage}</p>
-          <button className="mt-4 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-brand-navy transition hover:bg-brand-hover" type="button" onClick={() => setReloadKey((current) => current + 1)}>
+          <button className="mt-4 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white transition hover:bg-brand-hover" type="button" onClick={() => setReloadKey((current) => current + 1)}>
             Thử lại
           </button>
         </div>

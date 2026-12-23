@@ -7,13 +7,13 @@
   --color-slate-500: #64748b;
   --color-slate-700: #334155;
   --shadow-card: 0 1px 2px rgb(7 20 43 / 4%), 0 4px 16px rgb(7 20 43 / 4%);
-  --color-brand: #fac800;
-  --color-brand-hover: #edb200;
+  --color-brand: #f54900;
+  --color-brand-hover: #d63f00;
   --color-brand-navy: #07142b;
-  --color-brand-ink: #874b00;
-  --color-brand-soft: #fefce8;
-  --color-brand-tint: #fef9c2;
-  --color-brand-border: #ffe02a;
+  --color-brand-ink: #b93600;
+  --color-brand-soft: #fff7ed;
+  --color-brand-tint: #ffedd5;
+  --color-brand-border: #fed7aa;
 }
 
 @layer base {
@@ -135,7 +135,7 @@ body {
 .fc .fc-button.fc-button-primary:focus,
 .fc .fc-button-primary:not(:disabled):is(:active, .fc-button-active):focus {
   border-color: var(--color-brand-ink);
-  box-shadow: 0 0 0 4px rgb(237 178 0 / 45%);
+  box-shadow: 0 0 0 4px rgb(255 105 0 / 35%);
 }
 
 .fc .fc-timegrid-slot {

@@ -1,6 +1,6 @@
 export const Button = ({ children, className = '', variant = 'primary', ...props }) => {
   const variants = {
-    primary: 'bg-brand text-brand-navy enabled:hover:bg-brand-hover',
+    primary: 'bg-brand text-white enabled:hover:bg-brand-hover',
     secondary: 'border border-slate-300 bg-white text-brand-navy enabled:hover:bg-slate-50',
     ghost: 'text-slate-600 hover:bg-brand-soft hover:text-brand-ink',
   }

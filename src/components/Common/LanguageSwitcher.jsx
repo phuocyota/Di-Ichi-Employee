@@ -45,7 +45,7 @@ export const LanguageSwitcher = ({ className, showLabel = true }) => {
               className={cn(
                 'flex h-10 w-full items-center justify-between gap-3 rounded-xl px-3 text-sm font-semibold transition',
                 i18n.resolvedLanguage === language.code
-                  ? 'bg-brand text-brand-navy shadow-sm'
+                  ? 'bg-brand text-white shadow-sm'
                   : 'text-slate-600 hover:bg-brand-soft hover:text-brand-ink',
               )}
               type="button"
