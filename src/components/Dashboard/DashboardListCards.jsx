@@ -8,19 +8,19 @@ export const DashboardListCards = ({ appointments, customers, onOpenAppointments
   const { t } = useTranslation()
 
   return (
-    <div className="grid gap-5 xl:grid-cols-2">
-      <Card className="rounded-lg">
-        <button className="flex items-center gap-2 text-left text-lg font-black text-slate-950 transition hover:text-orange-700" type="button" onClick={onOpenAppointments}>
+    <div className="grid gap-6 xl:grid-cols-2">
+      <Card>
+        <button className="flex w-full flex-wrap items-center justify-between gap-2 text-left text-lg font-semibold text-brand-navy transition hover:text-brand-ink" type="button" onClick={onOpenAppointments}>
           {t('Lịch hẹn hôm nay')}
-          <span className="inline-flex items-center gap-1 text-sm font-bold text-orange-600">{t('Xem chi tiết')} <ChevronRight size={16} /></span>
+          <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-ink">{t('Xem chi tiết')} <ChevronRight size={16} /></span>
         </button>
-        <div className="mt-4 space-y-3">
+        <div className="mt-3 divide-y divide-slate-200">
           {appointments.slice(0, 3).map((item) => (
-            <button key={item.id} className="flex w-full items-center justify-between gap-3 rounded-lg bg-orange-50/70 p-3 text-left transition hover:bg-orange-50" type="button" onClick={onOpenAppointments}>
+            <button key={item.id} className="flex w-full items-center justify-between gap-3 py-4 text-left transition hover:bg-brand-soft" type="button" onClick={onOpenAppointments}>
               <div>
-                <p className="font-black text-slate-950">{item.time} - {item.customer}</p>
-                <p className="text-sm text-slate-500">{translateStatic(t, item.type)} {t('tại')} {item.room}</p>
-                <span className="mt-2 inline-flex items-center gap-1 text-xs font-black text-orange-600">{t('Xem chi tiết')} <ChevronRight size={14} /></span>
+                <p className="font-semibold text-brand-navy">{item.time} - {item.customer}</p>
+                <p className="text-sm text-slate-600">{translateStatic(t, item.type)} {t('tại')} {item.room}</p>
+                <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-ink">{t('Xem chi tiết')} <ChevronRight size={14} /></span>
               </div>
               <Badge tone={item.status === 'Đã xác nhận' ? 'green' : 'amber'}>{translateStatic(t, item.status)}</Badge>
             </button>
@@ -28,18 +28,18 @@ export const DashboardListCards = ({ appointments, customers, onOpenAppointments
         </div>
       </Card>
 
-      <Card className="rounded-lg">
-        <button className="flex items-center gap-2 text-left text-lg font-black text-slate-950 transition hover:text-orange-700" type="button" onClick={onOpenCandidates}>
+      <Card>
+        <button className="flex w-full flex-wrap items-center justify-between gap-2 text-left text-lg font-semibold text-brand-navy transition hover:text-brand-ink" type="button" onClick={onOpenCandidates}>
           {t('Ứng viên mới')}
-          <span className="inline-flex items-center gap-1 text-sm font-bold text-orange-600">{t('Xem chi tiết')} <ChevronRight size={16} /></span>
+          <span className="inline-flex items-center gap-1 text-sm font-bold text-brand-ink">{t('Xem chi tiết')} <ChevronRight size={16} /></span>
         </button>
-        <div className="mt-4 space-y-3">
+        <div className="mt-3 divide-y divide-slate-200">
           {customers.slice(0, 3).map((item) => (
-            <button key={item.id} className="flex w-full items-center justify-between gap-3 rounded-lg border border-orange-100 p-3 text-left transition hover:border-orange-200 hover:bg-orange-50/50" type="button" onClick={onOpenCandidates}>
+            <button key={item.id} className="flex w-full items-center justify-between gap-3 py-4 text-left transition hover:bg-brand-soft" type="button" onClick={onOpenCandidates}>
               <div>
-                <p className="font-black text-slate-950">{item.name}</p>
-                <p className="text-sm text-slate-500">{item.source} - {translateStatic(t, item.nextAction)}</p>
-                <span className="mt-2 inline-flex items-center gap-1 text-xs font-black text-orange-600">{t('Xem chi tiết')} <ChevronRight size={14} /></span>
+                <p className="font-semibold text-brand-navy">{item.name}</p>
+                <p className="text-sm text-slate-600">{item.source} - {translateStatic(t, item.nextAction)}</p>
+                <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-ink">{t('Xem chi tiết')} <ChevronRight size={14} /></span>
               </div>
               <Badge>{translateStatic(t, item.status)}</Badge>
             </button>

@@ -22,8 +22,8 @@ export const PotentialCandidatesOverviewCards = ({ items, selectedId, onSelect }
           <button
             key={item.id}
             className={cn(
-              'rounded-lg border bg-white p-4 text-left shadow-sm transition',
-              isSelected ? 'border-orange-300 ring-4 ring-orange-100' : 'border-orange-100 hover:border-orange-200 hover:bg-orange-50/40',
+              'rounded-2xl border bg-white p-4 text-left shadow-card transition',
+              isSelected ? 'border-brand ring-1 ring-brand' : 'border-slate-200 hover:border-brand hover:bg-brand-soft',
             )}
             type="button"
             onClick={() => onSelect(item.id)}
@@ -33,10 +33,10 @@ export const PotentialCandidatesOverviewCards = ({ items, selectedId, onSelect }
               <span className={cn('grid h-10 w-10 place-items-center rounded-lg', item.iconClassName)}>
                 <Icon size={20} />
               </span>
-              <span className="text-2xl font-black text-slate-950">{item.count}</span>
+              <span className="text-2xl font-bold tracking-tight text-brand-navy">{item.count}</span>
             </div>
-            <p className="mt-3 text-sm font-black text-slate-800">{t(item.label)}</p>
-            <p className="mt-1 text-xs font-semibold text-slate-500">{t(item.description)}</p>
+            <p className="mt-3 text-sm font-semibold text-brand-navy">{t(item.label)}</p>
+            <p className="mt-1 text-xs font-semibold text-slate-600">{t(item.description)}</p>
           </button>
         )
       })}

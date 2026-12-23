@@ -1,9 +1,61 @@
 @import "tailwindcss";
 
+@theme {
+  --color-slate-50: #f8fafc;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-500: #64748b;
+  --color-slate-700: #334155;
+  --shadow-card: 0 1px 2px rgb(7 20 43 / 4%), 0 4px 16px rgb(7 20 43 / 4%);
+  --color-brand: #fac800;
+  --color-brand-hover: #edb200;
+  --color-brand-navy: #07142b;
+  --color-brand-ink: #874b00;
+  --color-brand-soft: #fefce8;
+  --color-brand-tint: #fef9c2;
+  --color-brand-border: #ffe02a;
+}
+
+@layer base {
+  :is(input, textarea)::placeholder {
+    color: var(--color-slate-600);
+  }
+
+  input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+}
+
+@layer components {
+  .form-field :is(input, select, textarea) {
+    @apply min-w-0 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-700 outline-none transition-colors;
+  }
+
+  .form-field :is(input, select) {
+    @apply h-11;
+  }
+
+  .form-field textarea {
+    @apply min-h-24 py-2;
+  }
+
+  .form-field :is(input, select, textarea):focus {
+    @apply border-brand-hover ring-4 ring-brand-hover/45;
+  }
+}
+
+@layer utilities {
+  :is(button, a, input[type="checkbox"], input[type="radio"]):focus-visible {
+    border-color: var(--color-brand-hover);
+    outline: 1px solid var(--color-brand-ink);
+    @apply ring-4 ring-brand-hover/45;
+  }
+}
+
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #1f2937;
-  background: #fff7ed;
+  color: var(--color-slate-700);
+  background: var(--color-slate-50);
 }
 
 * {
@@ -14,20 +66,45 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(251, 146, 60, 0.16), transparent 28rem),
-    #fff7ed;
+}
+
+@layer base {
+  button, select, textarea, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]) {
+    min-height: var(--control-height, 40px);
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --control-height: 44px;
+    }
+
+    button:has(> svg:only-child) {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 .fc {
-  --fc-border-color: #fed7aa;
-  --fc-button-bg-color: #ea580c;
-  --fc-button-border-color: #ea580c;
-  --fc-button-hover-bg-color: #c2410c;
-  --fc-button-hover-border-color: #c2410c;
+  --fc-border-color: var(--color-slate-200);
+  --fc-button-text-color: var(--color-brand-navy);
+  --fc-button-active-bg-color: var(--color-brand-hover);
+  --fc-button-active-border-color: var(--color-brand-ink);
+  --fc-button-bg-color: white;
+  --fc-button-border-color: var(--color-slate-300);
+  --fc-button-hover-bg-color: var(--color-slate-50);
+  --fc-button-hover-border-color: var(--color-brand-hover);
+  --fc-event-text-color: var(--color-brand-navy);
   --fc-event-bg-color: #fb923c;
   --fc-event-border-color: #fb923c;
-  --fc-today-bg-color: #ffedd5;
+  --fc-today-bg-color: var(--color-brand-tint);
   font-size: 0.875rem;
 }
 
@@ -37,20 +114,28 @@ body {
 }
 
 .fc .fc-toolbar-title {
-  color: #0f172a;
+  color: var(--color-brand-navy);
   font-size: 1.25rem;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .fc .fc-button {
   border-radius: 0.875rem;
-  font-weight: 800;
+  font-weight: 600;
   box-shadow: none;
 }
 
-.fc .fc-button-primary:not(:disabled).fc-button-active {
-  background: #9a3412;
-  border-color: #9a3412;
+.fc .fc-button-primary:disabled {
+  background: var(--color-slate-100);
+  border-color: var(--color-slate-200);
+  color: var(--color-slate-600);
+  opacity: 1;
+}
+
+.fc .fc-button.fc-button-primary:focus,
+.fc .fc-button-primary:not(:disabled):is(:active, .fc-button-active):focus {
+  border-color: var(--color-brand-ink);
+  box-shadow: 0 0 0 4px rgb(237 178 0 / 45%);
 }
 
 .fc .fc-timegrid-slot {
@@ -60,12 +145,12 @@ body {
 .fc .fc-event {
   border-radius: 0.875rem;
   border: 0;
-  box-shadow: 0 10px 18px rgba(251, 146, 60, 0.2);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
 }
 
 .fc .fc-daygrid-day-number,
 .fc .fc-col-header-cell-cushion {
   color: #334155;
-  font-weight: 800;
+  font-weight: 600;
 }

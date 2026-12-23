@@ -38,18 +38,18 @@ export const PotentialCandidatesTable = ({ candidates, canConvert, onConvert, on
       header: 'Thao tác',
       cell: ({ row }) => (
         <div className="flex min-w-max items-center gap-1">
-          <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onView(row.original)} aria-label={t('Xem ứng viên')}>
+          <button className="grid h-10 w-10 place-items-center rounded-lg text-slate-600 transition hover:bg-brand-soft hover:text-brand-ink" type="button" onClick={() => onView(row.original)} aria-label={t('Xem ứng viên')}>
             <Eye size={16} />
           </button>
-          <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onEdit(row.original)} aria-label={t('Sửa ứng viên')}>
+          <button className="grid h-10 w-10 place-items-center rounded-lg text-slate-600 transition hover:bg-brand-soft hover:text-brand-ink" type="button" onClick={() => onEdit(row.original)} aria-label={t('Sửa ứng viên')}>
             <Pencil size={16} />
           </button>
           {canConvert(row.original) && (
-            <button className="grid h-8 w-8 place-items-center rounded-lg text-orange-600 transition hover:bg-orange-50" type="button" onClick={() => onConvert(row.original)} aria-label={t('Chuyển thành học viên')} title={t('Chuyển thành học viên')}>
+            <button className="grid h-10 w-10 place-items-center rounded-lg text-brand-ink transition hover:bg-brand-soft" type="button" onClick={() => onConvert(row.original)} aria-label={t('Chuyển thành học viên')} title={t('Chuyển thành học viên')}>
               <GraduationCap size={16} />
             </button>
           )}
-          <button className="grid h-8 w-8 place-items-center rounded-lg text-rose-500 transition hover:bg-rose-50 hover:text-rose-700" type="button" onClick={() => onDelete(row.original)} aria-label={t('Xóa ứng viên')}>
+          <button className="grid h-10 w-10 place-items-center rounded-lg text-rose-700 transition hover:bg-rose-50 hover:text-rose-700" type="button" onClick={() => onDelete(row.original)} aria-label={t('Xóa ứng viên')}>
             <Trash2 size={16} />
           </button>
         </div>

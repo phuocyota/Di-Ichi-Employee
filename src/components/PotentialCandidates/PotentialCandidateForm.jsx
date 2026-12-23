@@ -18,13 +18,13 @@ export const PotentialCandidateForm = ({ form, isSubmitting = false, mode = 'cre
   }
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/20 p-4">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-brand-navy/20 p-4">
       <button className="absolute inset-0 cursor-default" type="button" onClick={onClose} aria-label="Đóng popup thêm ứng viên" />
-      <section className="relative z-10 flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-orange-100 bg-white shadow-2xl shadow-slate-950/20">
-        <div className="flex items-start justify-between gap-4 border-b border-orange-100 px-5 py-4">
+      <section className="relative z-10 flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-brand-navy/10">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div className="min-w-0">
-            <h2 className="text-xl font-black text-slate-950">{mode === 'edit' ? 'Chỉnh sửa ứng viên' : 'Thêm mới ứng viên'}</h2>
-            <p className="mt-1 text-sm text-slate-500">Nhập đầy đủ thông tin học viên, phụ huynh, nhu cầu học tập và đăng ký.</p>
+            <h2 className="text-xl font-semibold text-brand-navy">{mode === 'edit' ? 'Chỉnh sửa ứng viên' : 'Thêm mới ứng viên'}</h2>
+            <p className="mt-1 text-sm text-slate-600">Nhập đầy đủ thông tin học viên, phụ huynh, nhu cầu học tập và đăng ký.</p>
           </div>
           <Button className="shrink-0" variant="ghost" type="button" onClick={onClose} aria-label="Đóng form">
             <X size={18} />
@@ -32,7 +32,7 @@ export const PotentialCandidateForm = ({ form, isSubmitting = false, mode = 'cre
         </div>
 
         <form className="flex min-h-0 flex-1 flex-col" onSubmit={onSubmit}>
-          <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5">
+          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-5">
             <FormSection title="I. Thông tin học viên">
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 <FormField label="Họ và tên" required className="xl:col-span-2">
@@ -82,7 +82,7 @@ export const PotentialCandidateForm = ({ form, isSubmitting = false, mode = 'cre
             </FormSection>
 
             <FormSection title="III. Nhu cầu học tập">
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <CheckboxGroup
                   label="1. Mục tiêu của phụ huynh"
                   options={learningGoalOptions}
@@ -181,7 +181,7 @@ export const PotentialCandidateForm = ({ form, isSubmitting = false, mode = 'cre
             </FormSection>
           </div>
 
-          <div className="flex flex-wrap justify-end gap-2 border-t border-orange-100 bg-orange-50/50 px-5 py-4">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4">
             <Button disabled={isSubmitting} variant="ghost" type="button" onClick={onClose}>Hủy</Button>
             <Button disabled={isSubmitting} variant="secondary" type="button" onClick={() => onReset(emptyCandidateForm)}>Làm mới</Button>
             <Button disabled={isSubmitting} type="submit"><Save size={18} /> {isSubmitting ? 'Đang lưu...' : mode === 'edit' ? 'Cập nhật ứng viên' : 'Lưu ứng viên'}</Button>
@@ -194,8 +194,8 @@ export const PotentialCandidateForm = ({ form, isSubmitting = false, mode = 'cre
 
 const FormSection = ({ title, children }) => (
   <section className="space-y-4">
-    <div className="border-l-4 border-orange-600 bg-slate-100 px-4 py-3">
-      <h3 className="text-sm font-black uppercase text-slate-950">{title}</h3>
+    <div className="border-l-4 border-slate-300 bg-slate-50 px-4 py-3">
+      <h3 className="text-sm font-semibold uppercase text-brand-navy">{title}</h3>
     </div>
     {children}
   </section>
@@ -206,14 +206,14 @@ const CheckboxGroup = ({ helper, label, onChange, options, value = [] }) => {
 
   return (
     <fieldset className="space-y-3">
-      <legend className="text-sm font-black text-slate-800">{label}</legend>
+      <legend className="text-sm font-semibold text-brand-navy">{label}</legend>
       {helper && <p className="text-sm font-semibold text-slate-600">{helper}</p>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {options.map((option) => (
-          <label key={option} className="flex min-h-10 items-center gap-2 rounded-lg border border-orange-100 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-orange-200 hover:bg-orange-50/50">
+          <label key={option} className="flex min-h-10 pointer-coarse:min-h-11 items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:border-brand hover:bg-brand-soft">
             <input
               checked={selectedValues.includes(option)}
-              className="h-4 w-4 rounded border-orange-200 text-orange-600 focus:ring-orange-200"
+              className="h-4 w-4 rounded border-slate-300 accent-brand focus:ring-brand-hover/45"
               type="checkbox"
               onChange={(event) => onChange(option, event.target.checked)}
             />
@@ -227,11 +227,11 @@ const CheckboxGroup = ({ helper, label, onChange, options, value = [] }) => {
 
 const FormField = ({ label, required = false, className = '', children }) => (
   <label className={`block ${className}`}>
-    <span className="text-sm font-black text-slate-700">
+    <span className="text-sm font-semibold text-slate-700">
       {label}
-      {required && <span className="text-rose-500"> *</span>}
+      {required && <span className="text-rose-700"> *</span>}
     </span>
-    <div className="mt-2 [&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-orange-100 [&_input]:px-3 [&_input]:text-sm [&_input]:outline-none [&_input]:transition [&_input]:focus:border-orange-300 [&_input]:focus:ring-4 [&_input]:focus:ring-orange-100 [&_select]:h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-orange-100 [&_select]:px-3 [&_select]:text-sm [&_select]:outline-none [&_select]:focus:border-orange-300 [&_select]:focus:ring-4 [&_select]:focus:ring-orange-100 [&_textarea]:min-h-24 [&_textarea]:w-full [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-orange-100 [&_textarea]:px-3 [&_textarea]:py-2 [&_textarea]:text-sm [&_textarea]:outline-none [&_textarea]:focus:border-orange-300 [&_textarea]:focus:ring-4 [&_textarea]:focus:ring-orange-100">
+    <div className="mt-2 form-field">
       {children}
     </div>
   </label>

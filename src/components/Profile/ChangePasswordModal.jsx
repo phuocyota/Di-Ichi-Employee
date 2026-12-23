@@ -34,9 +34,9 @@ const PasswordField = ({ label, value, onChange, visible, onToggle, autoComplete
 
   return (
     <label className="block">
-      <span className="text-sm font-bold text-slate-700">{t(label)}</span>
-      <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-orange-100 bg-white px-4 focus-within:border-orange-300 focus-within:ring-4 focus-within:ring-orange-100">
-        <LockKeyhole size={18} className="text-orange-500" />
+      <span className="text-sm font-medium text-slate-700">{t(label)}</span>
+      <div className="mt-2 flex h-12 items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 focus-within:border-brand-hover focus-within:ring-4 focus-within:ring-brand-hover/45">
+        <LockKeyhole size={18} className="text-slate-500" />
         <input
           className="min-w-0 flex-1 bg-transparent text-sm outline-none"
           autoComplete={autoComplete}
@@ -46,7 +46,7 @@ const PasswordField = ({ label, value, onChange, visible, onToggle, autoComplete
         />
         <button
           type="button"
-          className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-orange-50 hover:text-orange-600"
+          className="grid h-10 w-10 place-items-center rounded-lg text-slate-500 transition hover:bg-brand-soft hover:text-brand-ink"
           onClick={onToggle}
           aria-label={visible ? t('Ẩn mật khẩu') : t('Hiện mật khẩu')}
         >
@@ -103,13 +103,13 @@ export const ChangePasswordModal = ({ open, onClose }) => {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/25 p-4">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-brand-navy/25 p-4">
       <button className="absolute inset-0 cursor-default" type="button" onClick={close} aria-label={t('Đóng')} />
-      <section className="relative z-10 w-full max-w-md overflow-hidden rounded-lg border border-orange-100 bg-white shadow-2xl shadow-slate-950/20" role="dialog" aria-modal="true">
-        <div className="flex items-start justify-between gap-4 border-b border-orange-100 px-5 py-4">
+      <section className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-brand-navy/10" role="dialog" aria-modal="true">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div className="min-w-0">
-            <p className="text-sm font-bold text-orange-600">{t('Bảo mật tài khoản')}</p>
-            <h2 className="mt-1 text-xl font-black text-slate-950">{t('Đổi mật khẩu')}</h2>
+            <p className="text-sm font-bold text-brand-ink">{t('Bảo mật tài khoản')}</p>
+            <h2 className="mt-1 text-xl font-semibold text-brand-navy">{t('Đổi mật khẩu')}</h2>
           </div>
           <Button className="shrink-0" variant="ghost" type="button" onClick={close} aria-label={t('Đóng')}>
             <X size={18} />
@@ -119,7 +119,7 @@ export const ChangePasswordModal = ({ open, onClose }) => {
           <PasswordField label="Mật khẩu hiện tại" value={form.currentPassword} onChange={update('currentPassword')} visible={visible} onToggle={() => setVisible((current) => !current)} autoComplete="current-password" />
           <PasswordField label="Mật khẩu mới" value={form.newPassword} onChange={update('newPassword')} visible={visible} onToggle={() => setVisible((current) => !current)} autoComplete="new-password" />
           <PasswordField label="Xác nhận mật khẩu mới" value={form.confirmPassword} onChange={update('confirmPassword')} visible={visible} onToggle={() => setVisible((current) => !current)} autoComplete="new-password" />
-          <p className="text-xs font-semibold text-slate-500">{t('Mật khẩu mới từ 8 ký tự. Sau khi đổi, mọi thiết bị sẽ bị đăng xuất.')}</p>
+          <p className="text-xs font-semibold text-slate-600">{t('Mật khẩu mới từ 8 ký tự. Sau khi đổi, mọi thiết bị sẽ bị đăng xuất.')}</p>
           {error && <p className="rounded-lg bg-rose-50 p-3 text-sm font-semibold text-rose-700" role="alert">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="ghost" type="button" onClick={close} disabled={submitting}>{t('Hủy')}</Button>

@@ -71,7 +71,7 @@ export const StudentsPage = () => {
   const columns = useMemo(
     () => [
       { header: 'Mã học viên', accessorKey: 'code' },
-      { header: 'Họ tên', cell: ({ row }) => <span className="font-semibold text-slate-900">{row.original.name}</span> },
+      { header: 'Họ tên', cell: ({ row }) => <span className="font-semibold text-brand-navy">{row.original.name}</span> },
       { header: 'SĐT', cell: ({ row }) => row.original.phone || t('Chưa có') },
       { header: 'Trường / Lớp', cell: ({ row }) => [row.original.school, row.original.className].filter(Boolean).join(' · ') || t('Chưa có') },
       {
@@ -91,21 +91,21 @@ export const StudentsPage = () => {
   )
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <p className="text-sm font-bold text-orange-600">{t('Học viên')}</p>
-        <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Danh sách học viên')}</h1>
-        <p className="mt-2 text-sm text-slate-500">{t('Học viên của cơ sở: thông tin liên hệ, trường lớp và trạng thái học.')}</p>
+        <p className="text-sm font-bold text-brand-ink">{t('Học viên')}</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Danh sách học viên')}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t('Học viên của cơ sở: thông tin liên hệ, trường lớp và trạng thái học.')}</p>
       </div>
 
-      <Card className="rounded-lg">
+      <Card>
         <div className="grid gap-4 md:grid-cols-[1.2fr_0.8fr]">
           <label className="block">
-            <span className="text-sm font-black text-slate-700">{t('Tìm kiếm học viên')}</span>
+            <span className="text-sm font-semibold text-slate-700">{t('Tìm kiếm học viên')}</span>
             <div className="relative mt-2">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
               <input
-                className="h-11 w-full rounded-lg border border-orange-100 px-10 text-sm outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
+                className="h-11 w-full rounded-xl border border-slate-300 px-10 text-sm outline-none focus:border-brand-hover focus:ring-4 focus:ring-brand-hover/45"
                 placeholder={t('Mã, họ tên, SĐT, email hoặc trường')}
                 value={keyword}
                 onChange={(event) => setKeyword(event.target.value)}
@@ -113,11 +113,11 @@ export const StudentsPage = () => {
             </div>
           </label>
           <label className="block">
-            <span className="text-sm font-black text-slate-700">{t('Trạng thái')}</span>
+            <span className="text-sm font-semibold text-slate-700">{t('Trạng thái')}</span>
             <div className="relative mt-2">
-              <Filter className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+              <Filter className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
               <select
-                className="h-11 w-full rounded-lg border border-orange-100 px-10 text-sm outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
+                className="h-11 w-full rounded-xl border border-slate-300 px-10 text-sm outline-none focus:border-brand-hover focus:ring-4 focus:ring-brand-hover/45"
                 value={status}
                 onChange={(event) => {
                   setStatus(event.target.value)
@@ -137,14 +137,14 @@ export const StudentsPage = () => {
       {error ? (
         <div role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error}</div>
       ) : loading && !result.data.length ? (
-        <Card className="rounded-lg text-center text-sm font-semibold text-slate-500">{t('Đang tải danh sách học viên...')}</Card>
+        <Card className="text-center text-sm font-semibold text-slate-600">{t('Đang tải danh sách học viên...')}</Card>
       ) : result.data.length ? (
         <DataTable columns={columns} data={result.data} />
       ) : (
-        <Card className="rounded-lg text-center text-sm font-semibold text-slate-500">{t('Không tìm thấy học viên phù hợp.')}</Card>
+        <Card className="text-center text-sm font-semibold text-slate-600">{t('Không tìm thấy học viên phù hợp.')}</Card>
       )}
 
-      <div className="flex items-center justify-between gap-3 text-sm font-semibold text-slate-500">
+      <div className="flex items-center justify-between gap-3 text-sm font-semibold text-slate-600">
         <span>{t('Tổng {{total}} học viên', { total: result.meta.total })}</span>
         <div className="flex items-center gap-2">
           <Button variant="secondary" disabled={loading || page <= 1} onClick={() => setPage((current) => current - 1)} aria-label={t('Trang trước')}>

@@ -249,12 +249,12 @@ export const AppointmentsPage = () => {
   const totalPages = Math.max(1, Math.ceil(meta.total / meta.size))
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <p className="text-sm font-bold text-orange-600">{t('Lịch hẹn')}</p>
-          <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Danh sách lịch hẹn')}</h1>
-          <p className="mt-2 text-sm text-slate-500">{t('Theo dõi lịch test đầu vào, tư vấn, đóng học phí và ký hợp đồng.')}</p>
+          <p className="text-sm font-bold text-brand-ink">{t('Lịch hẹn')}</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Danh sách lịch hẹn')}</h1>
+          <p className="mt-2 text-sm text-slate-600">{t('Theo dõi lịch test đầu vào, tư vấn, đóng học phí và ký hợp đồng.')}</p>
         </div>
         <Button type="button" onClick={openCreateForm}><CalendarPlus size={18} /> {t('Tạo lịch hẹn')}</Button>
       </div>
@@ -289,19 +289,19 @@ export const AppointmentsPage = () => {
       />
 
       {isLoading ? (
-        <div className="rounded-2xl border border-orange-100 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-500">{t('Đang tải danh sách lịch hẹn...')}</div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-600">{t('Đang tải danh sách lịch hẹn...')}</div>
       ) : appointments.length ? (
         <AppointmentsTable appointments={appointments} onDelete={handleDelete} onEdit={openEditForm} onView={handleView} />
       ) : (
-        <div className="rounded-2xl border border-orange-100 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-500">{t('Không tìm thấy lịch hẹn phù hợp.')}</div>
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-600">{t('Không tìm thấy lịch hẹn phù hợp.')}</div>
       )}
 
       {!isLoading && totalPages > 1 && (
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
           <span>{t('Trang {{page}}/{{totalPages}} · {{total}} lịch hẹn', { page: meta.page, totalPages, total: meta.total })}</span>
           <div className="flex gap-2">
-            <button className="rounded-lg border border-orange-200 bg-white px-4 py-2 font-semibold disabled:opacity-50" disabled={page <= 1} type="button" onClick={() => setPage((current) => current - 1)}>{t('Trang trước')}</button>
-            <button className="rounded-lg border border-orange-200 bg-white px-4 py-2 font-semibold disabled:opacity-50" disabled={page >= totalPages} type="button" onClick={() => setPage((current) => current + 1)}>{t('Trang sau')}</button>
+            <button className="rounded-xl border border-slate-300 bg-white text-brand-navy enabled:hover:bg-slate-50 px-4 py-2 font-semibold disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-200" disabled={page <= 1} type="button" onClick={() => setPage((current) => current - 1)}>{t('Trang trước')}</button>
+            <button className="rounded-xl border border-slate-300 bg-white text-brand-navy enabled:hover:bg-slate-50 px-4 py-2 font-semibold disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-200" disabled={page >= totalPages} type="button" onClick={() => setPage((current) => current + 1)}>{t('Trang sau')}</button>
           </div>
         </div>
       )}

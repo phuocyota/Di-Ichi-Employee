@@ -66,22 +66,22 @@ export const LoginCard = () => {
   }
 
   return (
-    <section className="mx-auto w-full max-w-md rounded-3xl border border-white/60 bg-white/90 p-6 shadow-2xl shadow-orange-950/20 backdrop-blur md:p-8">
-      <div className="mb-8 flex justify-end">
+    <section className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-8">
+      <div className="mb-2 flex justify-end">
         <LanguageSwitcher />
       </div>
 
       <div className="text-center">
-        <img className="mx-auto h-28 w-28 object-contain md:h-32 md:w-32" src={logo} alt="Di-Ichi" />
-        <h1 className="mt-5 text-2xl font-black text-slate-950">{t('Đăng nhập nhân viên')}</h1>
-        <p className="mt-2 text-sm text-slate-500">{t('Truy cập Di-Ichi Employee để quản lý công việc, lịch làm việc và thông tin nội bộ.')}</p>
+        <img className="mx-auto h-24 w-24 object-contain" src={logo} alt="Di-Ichi" />
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy">{t('Đăng nhập nhân viên')}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t('Truy cập Di-Ichi Employee để quản lý công việc, lịch làm việc và thông tin nội bộ.')}</p>
       </div>
 
-      <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
         <label className="block">
-          <span className="text-sm font-bold text-slate-700">Email</span>
-          <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-orange-100 bg-white px-4 focus-within:border-orange-300 focus-within:ring-4 focus-within:ring-orange-100">
-            <Mail size={18} className="text-orange-500" />
+          <span className="text-sm font-medium text-slate-700">Email</span>
+          <div className="mt-2 flex h-12 items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 focus-within:border-brand-hover focus-within:ring-4 focus-within:ring-brand-hover/45">
+            <Mail size={18} className="text-slate-500" />
             <input
               className="min-w-0 flex-1 bg-transparent text-sm outline-none"
               onChange={(event) => setEmail(event.target.value)}
@@ -93,9 +93,9 @@ export const LoginCard = () => {
         </label>
 
         <label className="block">
-          <span className="text-sm font-bold text-slate-700">{t('Mật khẩu')}</span>
-          <div className="mt-2 flex h-12 items-center gap-3 rounded-2xl border border-orange-100 bg-white px-4 focus-within:border-orange-300 focus-within:ring-4 focus-within:ring-orange-100">
-            <LockKeyhole size={18} className="text-orange-500" />
+          <span className="text-sm font-medium text-slate-700">{t('Mật khẩu')}</span>
+          <div className="mt-2 flex h-12 items-center gap-3 rounded-xl border border-slate-300 bg-white px-4 focus-within:border-brand-hover focus-within:ring-4 focus-within:ring-brand-hover/45">
+            <LockKeyhole size={18} className="text-slate-500" />
             <input
               className="min-w-0 flex-1 bg-transparent text-sm outline-none"
               onChange={(event) => setPassword(event.target.value)}
@@ -105,7 +105,7 @@ export const LoginCard = () => {
             />
             <button
               type="button"
-              className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-orange-50 hover:text-orange-600"
+              className="grid h-10 w-10 place-items-center rounded-lg text-slate-500 transition hover:bg-brand-soft hover:text-brand-ink"
               onClick={() => setShowPassword((current) => !current)}
               aria-label={showPassword ? t('Ẩn mật khẩu') : t('Hiện mật khẩu')}
             >
@@ -114,20 +114,20 @@ export const LoginCard = () => {
           </div>
         </label>
 
-        <div className="flex items-center justify-between gap-3 text-sm">
+        <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
           <label className="flex items-center gap-2 font-semibold text-slate-600">
             <input
-              className="h-4 w-4 rounded border-orange-200 accent-orange-600"
+              className="h-4 w-4 rounded border-slate-300 accent-brand"
               checked={rememberLogin}
               onChange={(event) => setRememberLogin(event.target.checked)}
               type="checkbox"
             />
             {t('Ghi nhớ đăng nhập')}
           </label>
-          <button className="font-bold text-orange-600" type="button">{t('Quên mật khẩu?')}</button>
+          <button className="font-bold text-brand-ink" type="button">{t('Quên mật khẩu?')}</button>
         </div>
 
-        <Button className="w-full" disabled={isSubmitting} type="submit">
+        <Button className="h-12 w-full" disabled={isSubmitting} type="submit">
           {isSubmitting ? t('Đang đăng nhập...') : t('Đăng nhập')}
         </Button>
       </form>

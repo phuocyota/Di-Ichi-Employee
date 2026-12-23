@@ -19,11 +19,11 @@ export const AppointmentFilters = ({
   const { t } = useTranslation()
 
   return (
-    <Card className="rounded-lg">
-      <div className="grid gap-3 xl:grid-cols-[minmax(260px,1fr)_170px_170px_170px_180px]">
+    <Card>
+      <div className="grid grid-cols-2 gap-3 [&>label:first-child]:col-span-2 xl:grid-cols-[minmax(0,1fr)_repeat(4,10rem)] xl:[&>label:first-child]:col-span-1">
         <FilterField label={t('Tìm kiếm')}>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-orange-400" size={18} />
+            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input className="!pl-10 pr-3" placeholder={t('Tìm theo tên ứng viên, SĐT phụ huynh, phòng, trạng thái...')} value={keyword} onChange={(event) => onKeywordChange(event.target.value)} />
           </div>
         </FilterField>
@@ -49,9 +49,9 @@ export const AppointmentFilters = ({
 }
 
 const FilterField = ({ label, children }) => (
-  <label className="block">
-    <span className="text-sm font-black text-slate-700">{label}</span>
-    <div className="mt-2 [&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-orange-100 [&_input]:px-3 [&_input]:text-sm [&_input]:outline-none [&_input]:transition [&_input]:focus:border-orange-300 [&_input]:focus:ring-4 [&_input]:focus:ring-orange-100 [&_select]:h-11 [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-orange-100 [&_select]:px-3 [&_select]:text-sm [&_select]:outline-none [&_select]:focus:border-orange-300 [&_select]:focus:ring-4 [&_select]:focus:ring-orange-100">
+  <label className="block min-w-0">
+    <span className="text-sm font-semibold text-slate-700">{label}</span>
+    <div className="mt-2 form-field">
       {children}
     </div>
   </label>

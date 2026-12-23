@@ -9,13 +9,13 @@ export const PotentialCandidateDetailModal = ({ candidate, onClose, onConvert })
   if (!candidate) return null
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/20 p-4">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-brand-navy/20 p-4">
       <button className="absolute inset-0 cursor-default" type="button" onClick={onClose} aria-label="Đóng popup xem ứng viên" />
-      <section className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-orange-100 bg-white shadow-2xl shadow-slate-950/20">
-        <div className="flex items-start justify-between gap-4 border-b border-orange-100 px-5 py-4">
+      <section className="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-brand-navy/10">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
           <div>
-            <p className="text-sm font-bold text-orange-600">Chi tiết ứng viên</p>
-            <h2 className="mt-1 text-xl font-black text-slate-950">{candidate.name}</h2>
+            <p className="text-sm font-bold text-brand-ink">Chi tiết ứng viên</p>
+            <h2 className="mt-1 text-xl font-semibold text-brand-navy">{candidate.name}</h2>
           </div>
           <Button className="shrink-0" variant="ghost" type="button" onClick={onClose} aria-label="Đóng chi tiết">
             <X size={18} />
@@ -34,8 +34,8 @@ export const PotentialCandidateDetailModal = ({ candidate, onClose, onConvert })
           <Info label="SĐT phụ huynh" value={candidate.parentPhone} />
           <Info label="Địa chỉ nhà ở" value={candidate.address} />
           <Info label="Lịch rảnh" value={candidate.freeSchedule} />
-          <div className="rounded-lg border border-orange-100 p-3">
-            <p className="text-xs font-black uppercase text-slate-400">Trạng thái</p>
+          <div className="rounded-lg border border-slate-200 p-3">
+            <p className="text-xs font-semibold uppercase text-slate-600">Trạng thái</p>
             <div className="mt-2"><Badge tone={candidateStatusTone[candidate.status]}>{candidateStatusLabels[candidate.status] || candidate.status}</Badge></div>
           </div>
           <TagInfo label="Chứng chỉ đang có" items={candidate.certificates} tone="slate" />
@@ -51,7 +51,7 @@ export const PotentialCandidateDetailModal = ({ candidate, onClose, onConvert })
           <Info label="Ghi chú đăng ký" value={candidate.registrationNote} />
         </div>
         {onConvert && (
-          <div className="flex justify-end border-t border-orange-100 px-5 py-4">
+          <div className="flex justify-end border-t border-slate-200 px-5 py-4">
             <Button type="button" onClick={() => onConvert(candidate)}>{t('Chuyển thành học viên')}</Button>
           </div>
         )}
@@ -61,15 +61,15 @@ export const PotentialCandidateDetailModal = ({ candidate, onClose, onConvert })
 }
 
 const Info = ({ label, value }) => (
-  <div className="rounded-lg border border-orange-100 p-3">
-    <p className="text-xs font-black uppercase text-slate-400">{label}</p>
+  <div className="rounded-lg border border-slate-200 p-3">
+    <p className="text-xs font-semibold uppercase text-slate-600">{label}</p>
     <p className="mt-1 font-semibold text-slate-800">{value || 'Chưa cập nhật'}</p>
   </div>
 )
 
 const TagInfo = ({ label, items, tone }) => (
-  <div className="rounded-lg border border-orange-100 p-3 md:col-span-2">
-    <p className="text-xs font-black uppercase text-slate-400">{label}</p>
+  <div className="rounded-lg border border-slate-200 p-3 md:col-span-2">
+    <p className="text-xs font-semibold uppercase text-slate-600">{label}</p>
     <div className="mt-2 flex flex-wrap gap-1.5">
       {(items?.length ? items : ['Chưa cập nhật']).map((item) => <Badge key={item} tone={tone}>{item}</Badge>)}
     </div>

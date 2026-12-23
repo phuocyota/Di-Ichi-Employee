@@ -176,28 +176,28 @@ const overviewStages = [
     id: 'lead',
     label: 'Lead',
     description: 'Ứng viên đang chăm sóc',
-    iconClassName: 'bg-orange-50 text-orange-600',
+    iconClassName: 'bg-slate-100 text-slate-700',
     statuses: ['lead', 'potential', 'trial', 'mới', 'đang tư vấn', 'đã hẹn test', 'cần gọi lại'],
   },
   {
     id: 'studying',
     label: 'Đang học',
     description: 'Học viên đã vào lớp',
-    iconClassName: 'bg-emerald-50 text-emerald-600',
+    iconClassName: 'bg-emerald-50 text-emerald-800',
     statuses: ['active', 'đang học'],
   },
   {
     id: 'reserved',
     label: 'Bảo lưu',
     description: 'Học viên tạm bảo lưu',
-    iconClassName: 'bg-amber-50 text-amber-600',
+    iconClassName: 'bg-amber-50 text-amber-800',
     statuses: ['reserved', 'bảo lưu', 'bao lưu'],
   },
   {
     id: 'stopped',
     label: 'Nghỉ học',
     description: 'Học viên đã nghỉ',
-    iconClassName: 'bg-rose-50 text-rose-600',
+    iconClassName: 'bg-rose-50 text-rose-700',
     statuses: ['stopped', 'nghỉ học', 'nghi học'],
   },
 ]
@@ -491,7 +491,7 @@ export const PotentialCandidatesPage = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PotentialCandidatesHeader
         onExport={handleExport}
         onImportFile={handleImportFile}
@@ -506,8 +506,8 @@ export const PotentialCandidatesPage = () => {
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-sm font-black text-slate-800">{t('Bộ lọc {{stage}}', { stage: t(selectedOverviewLabel) })}</p>
-          <p className="mt-1 text-xs font-semibold text-slate-500">{t('Danh sách bên dưới đang hiển thị theo card tổng quan đã chọn.')}</p>
+          <p className="text-sm font-semibold text-brand-navy">{t('Bộ lọc {{stage}}', { stage: t(selectedOverviewLabel) })}</p>
+          <p className="mt-1 text-xs font-semibold text-slate-600">{t('Danh sách bên dưới đang hiển thị theo card tổng quan đã chọn.')}</p>
         </div>
       </div>
 
@@ -567,7 +567,7 @@ export const PotentialCandidatesPage = () => {
       )}
 
       {isLoading ? (
-        <div className="rounded-2xl border border-orange-100 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-600">
           {t('Đang tải danh sách ứng viên...')}
         </div>
       ) : visibleCandidates.length ? (
@@ -581,7 +581,7 @@ export const PotentialCandidatesPage = () => {
           rowNumberOffset={(page - 1) * pageSize}
         />
       ) : (
-        <div className="rounded-2xl border border-orange-100 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-600">
           {t('Không tìm thấy ứng viên phù hợp trong nhóm {{stage}}.', { stage: t(selectedOverviewLabel) })}
         </div>
       )}
@@ -591,7 +591,7 @@ export const PotentialCandidatesPage = () => {
           <span>{t('Trang {{page}}/{{totalPages}} · {{totalItems}} ứng viên', { page, totalPages, totalItems: stageCandidates.length })}</span>
           <div className="flex gap-2">
             <button
-              className="rounded-lg border border-orange-200 bg-white px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-slate-300 bg-white text-brand-navy enabled:hover:bg-slate-50 px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-200"
               disabled={page <= 1}
               type="button"
               onClick={() => setPage((current) => Math.max(1, current - 1))}
@@ -599,7 +599,7 @@ export const PotentialCandidatesPage = () => {
               {t('Trang trước')}
             </button>
             <button
-              className="rounded-lg border border-orange-200 bg-white px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-xl border border-slate-300 bg-white text-brand-navy enabled:hover:bg-slate-50 px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-600 disabled:border-slate-200"
               disabled={page >= totalPages}
               type="button"
               onClick={() => setPage((current) => Math.min(totalPages, current + 1))}

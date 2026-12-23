@@ -131,21 +131,21 @@ export const DashboardPage = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <p className="text-sm font-bold text-orange-600">{t('Dashboard')}</p>
-        <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Tổng quan vận hành hôm nay')}</h1>
-        <p className="mt-2 text-sm text-slate-500">{t('Theo dõi KPI, ứng viên đã gọi, ứng viên mới, công việc và lịch hẹn trong ngày.')}</p>
+        <p className="text-sm font-bold text-brand-ink">{t('Dashboard')}</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Tổng quan vận hành hôm nay')}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t('Theo dõi KPI, ứng viên đã gọi, ứng viên mới, công việc và lịch hẹn trong ngày.')}</p>
       </div>
 
       {isLoading ? (
-        <div className="rounded-lg border border-orange-100 bg-white px-5 py-16 text-center text-sm font-semibold text-slate-500">
+        <div className="rounded-2xl border border-slate-200 bg-white px-5 py-16 text-center text-sm font-semibold text-slate-600">
           Đang tải dữ liệu Dashboard...
         </div>
       ) : errorMessage ? (
         <div className="rounded-lg border border-rose-200 bg-white px-5 py-12 text-center">
-          <p className="text-sm font-semibold text-rose-600">{errorMessage}</p>
-          <button className="mt-4 rounded-lg bg-orange-600 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-700" type="button" onClick={() => setReloadKey((current) => current + 1)}>
+          <p className="text-sm font-semibold text-rose-700">{errorMessage}</p>
+          <button className="mt-4 rounded-lg bg-brand px-4 py-2 text-sm font-bold text-brand-navy transition hover:bg-brand-hover" type="button" onClick={() => setReloadKey((current) => current + 1)}>
             Thử lại
           </button>
         </div>

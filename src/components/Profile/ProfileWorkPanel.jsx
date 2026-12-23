@@ -18,15 +18,15 @@ const roomOf = (appointment) => appointment.roomName || (typeof appointment.room
 const genderLabels = { male: 'Nam', female: 'Nữ', other: 'Khác' }
 
 const EmptyRow = ({ children }) => (
-  <p className="rounded-lg border border-orange-100 p-3 text-sm font-semibold text-slate-500">{children}</p>
+  <p className="rounded-lg border border-slate-200 p-3 text-sm font-semibold text-slate-600">{children}</p>
 )
 
 const InfoRow = ({ label, value }) => {
   const { t } = useTranslation()
 
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-orange-50 py-2 text-sm last:border-0">
-      <span className="font-semibold text-slate-500">{t(label)}</span>
+    <div className="flex items-start justify-between gap-3 border-b border-slate-200 py-2 text-sm last:border-0">
+      <span className="font-semibold text-slate-600">{t(label)}</span>
       <span className="text-right font-bold text-slate-800">{value || t('Chưa có')}</span>
     </div>
   )
@@ -38,20 +38,20 @@ export const ProfileWorkPanel = ({ profile, appointments, candidates }) => {
 
   return (
     <div className="grid gap-5 lg:grid-cols-3">
-      <Card className="rounded-lg lg:col-span-2">
+      <Card className="lg:col-span-2">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-black text-slate-950">{t('Lịch hẹn sắp tới')}</h2>
-          <Link className="text-sm font-bold text-orange-600 hover:text-orange-700" to="/lich-hen">{t('Xem tất cả')}</Link>
+          <h2 className="text-lg font-semibold text-brand-navy">{t('Lịch hẹn sắp tới')}</h2>
+          <Link className="text-sm font-bold text-brand-ink hover:text-brand-navy" to="/lich-hen">{t('Xem tất cả')}</Link>
         </div>
         <div className="mt-4 space-y-3">
           {appointments === null && <EmptyRow>{t('Không tải được lịch hẹn.')}</EmptyRow>}
           {appointments?.length === 0 && <EmptyRow>{t('Chưa có lịch hẹn sắp tới.')}</EmptyRow>}
           {appointments?.map((appointment) => (
-            <div key={appointment.id} className="flex items-start gap-3 rounded-lg border border-orange-100 p-3">
-              <CalendarDays size={18} className="mt-0.5 shrink-0 text-orange-600" />
+            <div key={appointment.id} className="flex items-start gap-3 rounded-lg border border-slate-200 p-3">
+              <CalendarDays size={18} className="mt-0.5 shrink-0 text-slate-500" />
               <div className="min-w-0 flex-1">
-                <p className="font-black text-slate-950">{appointment.customer}</p>
-                <p className="mt-1 text-sm font-semibold text-slate-500">
+                <p className="font-semibold text-brand-navy">{appointment.customer}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-600">
                   {formatDateTime(appointment.scheduledAt)} · {translateStatic(t, appointment.type)}{roomOf(appointment) ? ` · ${roomOf(appointment)}` : ''}
                 </p>
               </div>
@@ -61,18 +61,18 @@ export const ProfileWorkPanel = ({ profile, appointments, candidates }) => {
         </div>
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-black text-slate-950">{t('Ứng viên mới phụ trách')}</h2>
-          <Link className="text-sm font-bold text-orange-600 hover:text-orange-700" to="/ung-vien-tiem-nang">{t('Xem tất cả')}</Link>
+          <h2 className="text-lg font-semibold text-brand-navy">{t('Ứng viên mới phụ trách')}</h2>
+          <Link className="text-sm font-bold text-brand-ink hover:text-brand-navy" to="/ung-vien-tiem-nang">{t('Xem tất cả')}</Link>
         </div>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           {candidates === null && <EmptyRow>{t('Không tải được danh sách ứng viên.')}</EmptyRow>}
           {candidates?.length === 0 && <EmptyRow>{t('Chưa có ứng viên phụ trách.')}</EmptyRow>}
           {candidates?.map((candidate) => (
-            <div key={candidate.id} className="flex items-start gap-3 rounded-lg border border-orange-100 p-3">
-              <UsersRound size={18} className="mt-0.5 shrink-0 text-orange-600" />
+            <div key={candidate.id} className="flex items-start gap-3 rounded-lg border border-slate-200 p-3">
+              <UsersRound size={18} className="mt-0.5 shrink-0 text-slate-500" />
               <div className="min-w-0">
-                <p className="font-black text-slate-950">{candidate.name}</p>
-                <p className="mt-1 text-sm font-semibold text-slate-500">
+                <p className="font-semibold text-brand-navy">{candidate.name}</p>
+                <p className="mt-1 text-sm font-semibold text-slate-600">
                   {[candidate.code, candidate.phone, formatDate(candidate.createdAt)].filter(Boolean).join(' · ')}
                 </p>
               </div>
@@ -81,8 +81,8 @@ export const ProfileWorkPanel = ({ profile, appointments, candidates }) => {
         </div>
       </Card>
 
-      <Card className="rounded-lg">
-        <h2 className="text-lg font-black text-slate-950">{t('Thông tin tài khoản')}</h2>
+      <Card>
+        <h2 className="text-lg font-semibold text-brand-navy">{t('Thông tin tài khoản')}</h2>
         <div className="mt-3">
           <InfoRow label="Mã nhân sự" value={profile.code} />
           <InfoRow label="Chức vụ" value={profile.positionName} />

@@ -51,9 +51,9 @@ export const ProfilePage = () => {
 
   if (!data) {
     return (
-      <Card className="rounded-lg">
+      <Card>
         {loading ? (
-          <p className="text-sm font-semibold text-slate-500">{t('Đang tải hồ sơ...')}</p>
+          <p className="text-sm font-semibold text-slate-600">{t('Đang tải hồ sơ...')}</p>
         ) : (
           <div className="flex flex-col items-start gap-3">
             <p className="text-sm font-semibold text-rose-700" role="alert">{error}</p>
@@ -74,7 +74,7 @@ export const ProfilePage = () => {
   ]
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <ProfileHeaderCard profile={profile} />
       <ProfileStatsGrid stats={stats} />
       <ProfileWorkPanel profile={profile} appointments={appointments?.data ?? null} candidates={candidates?.data ?? null} />

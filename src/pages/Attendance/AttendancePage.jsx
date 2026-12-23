@@ -119,9 +119,9 @@ export const AttendancePage = () => {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-sm font-bold text-orange-600">Di-Ichi Employee Portal</p>
-          <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Chấm công')}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-500">
+          <p className="text-sm font-bold text-brand-ink">Di-Ichi Employee Portal</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Chấm công')}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-600">
             {data ? t('Ca làm hôm nay ({{date}}) của {{name}}. Giờ chấm công lấy theo máy chủ.', { date: formatDate(data.date), name: data.staff?.name }) : t('Check-in khi đến và check-out khi kết thúc ca làm hôm nay.')}
           </p>
         </div>

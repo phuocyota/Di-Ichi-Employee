@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { motion } from 'framer-motion'
 import { Header } from '../components/Layout/Header.jsx'
 import { Sidebar } from '../components/Layout/Sidebar.jsx'
 import { AUTH_UNAUTHORIZED_EVENT } from '../services/api.js'
@@ -30,10 +29,10 @@ export const MainLayout = () => {
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="lg:pl-72">
         <Header onMenu={() => setMenuOpen(true)} />
-        <main className="px-4 py-5 lg:px-6">
-          <motion.div className="mx-auto max-w-7xl space-y-5" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+        <main className="px-4 py-6 lg:px-6 lg:py-8">
+          <div className="mx-auto max-w-7xl space-y-6">
             <Outlet />
-          </motion.div>
+          </div>
         </main>
       </div>
     </div>

@@ -4,6 +4,7 @@ import { Toaster } from 'sonner'
 import './i18n/index.js'
 import './styles/global.css'
 import App from './App.jsx'
+import './styles/motion.css'
 import { consumeSsoHandoff } from './services/ssoHandoff.js'
 
 consumeSsoHandoff()

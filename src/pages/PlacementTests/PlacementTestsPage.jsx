@@ -44,18 +44,18 @@ export const PlacementTestsPage = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <p className="text-sm font-bold text-orange-600">{t('Kiểm tra đầu vào')}</p>
-        <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Danh sách kết quả test')}</h1>
-        <p className="mt-2 text-sm text-slate-500">{t('Lưu và theo dõi kết quả kiểm tra đầu vào, trình độ, gợi ý khóa học và trạng thái tư vấn.')}</p>
+        <p className="text-sm font-bold text-brand-ink">{t('Kiểm tra đầu vào')}</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Danh sách kết quả test')}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t('Lưu và theo dõi kết quả kiểm tra đầu vào, trình độ, gợi ý khóa học và trạng thái tư vấn.')}</p>
       </div>
 
-      <Card className="rounded-lg">
+      <Card>
         <div className="grid gap-3 lg:grid-cols-[minmax(260px,1fr)_180px_180px]">
           <FilterField label={t('Lọc theo tên học sinh')}>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
               <input
                 className="!pl-10"
                 placeholder={t('Nhập tên học sinh cần tìm')}
@@ -91,8 +91,8 @@ export const PlacementTestsPage = () => {
 
 const FilterField = ({ children, label }) => (
   <label className="block">
-    <span className="text-sm font-black text-slate-700">{label}</span>
-    <div className="mt-2 [&_input]:h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-orange-100 [&_input]:px-3 [&_input]:text-sm [&_input]:outline-none [&_input]:transition [&_input]:focus:border-orange-300 [&_input]:focus:ring-4 [&_input]:focus:ring-orange-100">
+    <span className="text-sm font-semibold text-slate-700">{label}</span>
+    <div className="mt-2 form-field">
       {children}
     </div>
   </label>
@@ -102,23 +102,23 @@ const EditStatusModal = ({ result, status, statuses, onChange, onClose, onSave }
   const { t } = useTranslation()
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/20 p-4">
+    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-brand-navy/20 p-4">
       <button className="absolute inset-0 cursor-default" type="button" onClick={onClose} aria-label={t('Đóng sửa trạng thái')} />
-      <section className="relative z-10 w-full max-w-md rounded-lg border border-orange-100 bg-white p-5 shadow-2xl shadow-slate-950/20">
+      <section className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl shadow-brand-navy/10">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-orange-600">{t('Kết quả test')}</p>
-            <h2 className="mt-1 text-lg font-black text-slate-950">{result.customer}</h2>
-            <p className="mt-1 text-sm text-slate-500">{result.score} · {result.level} · {result.recommendation}</p>
+            <p className="text-sm font-bold text-brand-ink">{t('Kết quả test')}</p>
+            <h2 className="mt-1 text-lg font-semibold text-brand-navy">{result.customer}</h2>
+            <p className="mt-1 text-sm text-slate-600">{result.score} · {result.level} · {result.recommendation}</p>
           </div>
           <Button className="shrink-0" variant="ghost" type="button" onClick={onClose} aria-label={t('Đóng')}>
             <X size={18} />
           </Button>
         </div>
         <label className="mt-5 block">
-          <span className="text-sm font-black text-slate-700">{t('Trạng thái')}</span>
+          <span className="text-sm font-semibold text-slate-700">{t('Trạng thái')}</span>
           <select
-            className="mt-2 h-11 w-full rounded-lg border border-orange-100 px-3 text-sm outline-none focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
+            className="mt-2 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-brand-hover focus:ring-4 focus:ring-brand-hover/45"
             value={status}
             onChange={(event) => onChange(event.target.value)}
           >

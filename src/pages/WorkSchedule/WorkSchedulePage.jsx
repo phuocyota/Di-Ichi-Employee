@@ -109,9 +109,9 @@ export const WorkSchedulePage = () => {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-sm font-bold text-orange-600">Di-Ichi Employee Portal</p>
-          <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Lịch làm việc')}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-500">
+          <p className="text-sm font-bold text-brand-ink">Di-Ichi Employee Portal</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Lịch làm việc')}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-600">
             {t('Tuần {{from}} - {{to}}: {{count}} ca làm.', {
               from: weekStart.format('DD/MM/YYYY'),
               to: weekStart.add(6, 'day').format('DD/MM/YYYY'),
@@ -144,36 +144,36 @@ export const WorkSchedulePage = () => {
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-7">
         {days.map((day) => (
-          <Card key={day.key} className={cn('rounded-lg p-4', day.key === today && 'ring-2 ring-orange-300')}>
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-sm font-black text-slate-950">{t(day.label)}</p>
-              <p className="text-xs font-bold text-slate-400">{day.display}</p>
+          <Card key={day.key} className={cn('xl:px-3 xl:py-4', day.key === today && 'ring-2 ring-brand')}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-sm font-semibold text-brand-navy">{t(day.label)}</p>
+              <p className="text-xs font-bold text-slate-600">{day.display}</p>
             </div>
             <div className="mt-3 space-y-2">
               {loading && !data ? (
-                <p className="text-xs font-semibold text-slate-400">{t('Đang tải...')}</p>
+                <p className="text-xs font-semibold text-slate-600">{t('Đang tải...')}</p>
               ) : day.shifts.length ? (
                 day.shifts.map((shift) => {
                   const status = attendanceStatus(shift, today)
                   return (
-                    <div key={shift.id} className="rounded-lg border border-orange-100 bg-orange-50/50 p-3">
-                      <p className="text-sm font-black text-slate-900">{shift.shiftName || t('Ca làm')}</p>
-                      <p className="mt-1 flex items-center gap-1 text-xs font-bold text-slate-600">
-                        <Clock size={13} aria-hidden="true" />
+                    <div key={shift.id} className="rounded-xl bg-slate-50 p-3 xl:p-2">
+                      <p className="text-sm font-semibold text-brand-navy">{shift.shiftName || t('Ca làm')}</p>
+                      <p className="mt-1 flex flex-wrap items-center gap-1 text-xs font-medium text-slate-600">
+                        <Clock className="xl:hidden 2xl:block" size={13} aria-hidden="true" />
                         {shift.start} - {shift.end}
                       </p>
                       <div className="mt-2">
                         <Badge tone={status.tone}>{t(status.label)}</Badge>
                       </div>
                       {shift.attendance?.checkIn && (
-                        <p className="mt-2 text-xs font-semibold text-slate-500">
+                        <p className="mt-2 text-xs font-medium leading-5 text-slate-600">
                           {t('Vào {{checkIn}}', { checkIn: formatClock(shift.attendance.checkIn) })}
                           {shift.attendance.checkOut ? ` · ${t('Ra {{checkOut}}', { checkOut: formatClock(shift.attendance.checkOut) })}` : ''}
                         </p>
                       )}
                       {(shift.canCheckIn || shift.canCheckOut) && (
                         <button
-                          className="mt-2 text-xs font-black text-orange-600 hover:text-orange-700"
+                          className="mt-2 text-xs font-semibold text-brand-ink hover:text-brand-navy"
                           type="button"
                           onClick={() => navigate('/cham-cong')}
                         >
@@ -184,7 +184,7 @@ export const WorkSchedulePage = () => {
                   )
                 })
               ) : (
-                <p className="text-xs font-semibold text-slate-400">{t('Không có ca')}</p>
+                <p className="text-xs font-semibold text-slate-600">{t('Không có ca')}</p>
               )}
             </div>
           </Card>

@@ -72,7 +72,7 @@ export const NotificationCenter = () => {
   return (
     <div className="relative">
       <button
-        className="relative grid h-11 w-11 place-items-center rounded-2xl border border-orange-100 bg-white text-slate-600 shadow-sm transition hover:bg-orange-50 hover:text-orange-700 focus:outline-none focus:ring-4 focus:ring-orange-100"
+        className="relative grid h-11 w-11 place-items-center rounded-xl border border-slate-300 bg-white text-slate-600 transition hover:bg-brand-soft hover:text-brand-ink focus:border-brand-hover focus:outline-none focus:ring-4 focus:ring-brand-hover/45"
         aria-label={t('Thông báo')}
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -81,21 +81,21 @@ export const NotificationCenter = () => {
       >
         <Bell size={19} />
         {unreadCount > 0 && (
-          <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-orange-600 px-1 text-[9px] font-black leading-none text-white ring-2 ring-white">
+          <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-brand px-1 text-[9px] font-semibold leading-none text-brand-navy ring-2 ring-white">
             {unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <section className="absolute right-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-lg border border-orange-100 bg-white shadow-2xl shadow-orange-950/10">
-          <div className="flex items-start justify-between gap-3 border-b border-orange-100 bg-orange-50/70 px-4 py-3">
+        <section className="absolute right-0 top-full z-50 mt-3 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-300 bg-white shadow-2xl shadow-brand-navy/10">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-slate-50 px-4 py-3">
             <div>
-              <p className="text-sm font-black text-slate-950">{t('Thông báo')}</p>
-              <p className="mt-1 text-xs font-semibold text-slate-500">{t('{{count}} thông báo chưa đọc', { count: unreadCount })}</p>
+              <p className="text-sm font-semibold text-brand-navy">{t('Thông báo')}</p>
+              <p className="mt-1 text-xs font-semibold text-slate-600">{t('{{count}} thông báo chưa đọc', { count: unreadCount })}</p>
             </div>
             <button
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-black text-orange-700 transition hover:bg-white"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-brand-ink transition hover:bg-white"
               type="button"
               onClick={handleMarkAllAsRead}
             >
@@ -106,34 +106,34 @@ export const NotificationCenter = () => {
 
           <div className="max-h-[26rem] overflow-y-auto p-2">
             {!notifications.length && (
-              <p className="px-3 py-6 text-center text-sm font-semibold text-slate-500">{t('Chưa có thông báo')}</p>
+              <p className="px-3 py-6 text-center text-sm font-semibold text-slate-600">{t('Chưa có thông báo')}</p>
             )}
             {notifications.map((notification) => (
               <button
                 key={notification.id}
-                className="group flex w-full items-start gap-3 rounded-lg p-3 text-left transition hover:bg-orange-50"
+                className="group flex w-full items-start gap-3 rounded-lg p-3 text-left transition hover:bg-brand-soft"
                 type="button"
                 onClick={() => handleOpenDetail(notification)}
               >
                 <span className={cn(
                   'mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-lg',
-                  notification.unread ? 'bg-orange-100 text-orange-700' : 'bg-slate-100 text-slate-500',
+                  notification.unread ? 'bg-brand-tint text-brand-ink' : 'bg-slate-100 text-slate-600',
                 )}
                 >
                   <BellRing size={18} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-start justify-between gap-2">
-                    <span className="line-clamp-1 text-sm font-black text-slate-950">{t(notification.title)}</span>
-                    {notification.unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-orange-600" />}
+                    <span className="line-clamp-1 text-sm font-semibold text-brand-navy">{t(notification.title)}</span>
+                    {notification.unread && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand" />}
                   </span>
-                  <span className="mt-1 line-clamp-2 text-xs font-semibold leading-5 text-slate-500">{t(notification.summary)}</span>
+                  <span className="mt-1 line-clamp-2 text-xs font-semibold leading-5 text-slate-600">{t(notification.summary)}</span>
                   <span className="mt-2 flex items-center justify-between gap-2">
                     <Badge tone={notification.tone}>{t(notification.category)}</Badge>
-                    <span className="text-xs font-bold text-slate-400">{t(notification.time)}</span>
+                    <span className="text-xs font-bold text-slate-600">{t(notification.time)}</span>
                   </span>
                 </span>
-                <ChevronRight size={16} className="mt-3 shrink-0 text-slate-300 transition group-hover:text-orange-500" />
+                <ChevronRight size={16} className="mt-3 shrink-0 text-slate-300 transition group-hover:text-slate-500" />
               </button>
             ))}
           </div>

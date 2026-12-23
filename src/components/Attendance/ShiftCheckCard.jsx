@@ -43,14 +43,14 @@ const AttendancePhoto = ({ fileId, label }) => {
     }
   }, [fileId])
 
-  if (failed) return <p className="text-xs text-slate-500">{t('Không tải được ảnh {{label}}.', { label })}</p>
-  if (!url) return <div className="h-20 w-16 animate-pulse rounded-lg bg-orange-50" aria-hidden="true" />
+  if (failed) return <p className="text-xs text-slate-600">{t('Không tải được ảnh {{label}}.', { label })}</p>
+  if (!url) return <div className="h-20 w-16 animate-pulse rounded-lg bg-slate-50" aria-hidden="true" />
   return (
     <figure className="w-fit space-y-1">
       <a href={url} target="_blank" rel="noreferrer" className="block w-fit" title={t('Xem ảnh {{label}}', { label })}>
-        <img className="h-20 w-16 rounded-lg border border-orange-100 object-cover" src={url} alt={t('Ảnh {{label}}', { label })} />
+        <img className="h-20 w-16 rounded-lg border border-slate-200 object-cover" src={url} alt={t('Ảnh {{label}}', { label })} />
       </a>
-      <figcaption className="text-center text-xs text-slate-500">{label}</figcaption>
+      <figcaption className="text-center text-xs text-slate-600">{label}</figcaption>
     </figure>
   )
 }
@@ -68,7 +68,7 @@ export const ShiftCheckCard = ({ shift, busy, onCheckIn, onCheckOut }) => {
     <Card className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-lg font-black text-slate-950">{shift.shiftName || t('Ca làm')}</h2>
+          <h2 className="text-lg font-semibold text-brand-navy">{shift.shiftName || t('Ca làm')}</h2>
           <Badge tone={status.tone}>{status.label}</Badge>
         </div>
         <p className="flex items-center gap-2 text-sm text-slate-600">
@@ -76,13 +76,13 @@ export const ShiftCheckCard = ({ shift, busy, onCheckIn, onCheckOut }) => {
           {shift.start} – {shift.end}
         </p>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-          <dt className="text-slate-500">{t('Check-in')}</dt>
-          <dd className="font-semibold text-slate-900">{formatTime(shift.attendance?.checkIn)}</dd>
-          <dt className="text-slate-500">{t('Check-out')}</dt>
-          <dd className="font-semibold text-slate-900">{formatTime(shift.attendance?.checkOut)}</dd>
+          <dt className="text-slate-600">{t('Check-in')}</dt>
+          <dd className="font-semibold text-brand-navy">{formatTime(shift.attendance?.checkIn)}</dd>
+          <dt className="text-slate-600">{t('Check-out')}</dt>
+          <dd className="font-semibold text-brand-navy">{formatTime(shift.attendance?.checkOut)}</dd>
         </dl>
         {!shift.attendance && !shift.canCheckIn && (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             {t('Mở check-in từ {{from}} đến {{to}}.', { from: formatTime(shift.checkInOpensAt), to: formatTime(shift.checkInClosesAt) })}
           </p>
         )}
@@ -90,19 +90,19 @@ export const ShiftCheckCard = ({ shift, busy, onCheckIn, onCheckOut }) => {
           <dl className="space-y-1 text-sm">
             {checkInReason && (
               <div>
-                <dt className="inline text-slate-500">{t('Lý do check-in muộn')}: </dt>
+                <dt className="inline text-slate-600">{t('Lý do check-in muộn')}: </dt>
                 <dd className="inline break-words text-slate-800">{checkInReason}</dd>
               </div>
             )}
             {checkOutReason && (
               <div>
-                <dt className="inline text-slate-500">{t('Lý do check-out sớm')}: </dt>
+                <dt className="inline text-slate-600">{t('Lý do check-out sớm')}: </dt>
                 <dd className="inline break-words text-slate-800">{checkOutReason}</dd>
               </div>
             )}
           </dl>
         )}
-        {managedByAdmin && <p className="text-xs text-slate-500">{t('Ca đã được quản trị viên chấm công.')}</p>}
+        {managedByAdmin && <p className="text-xs text-slate-600">{t('Ca đã được quản trị viên chấm công.')}</p>}
         {(checkInPhotoId || checkOutPhotoId) && (
           <div className="flex gap-3">
             {checkInPhotoId && <AttendancePhoto key={checkInPhotoId} fileId={checkInPhotoId} label="Check-in" />}

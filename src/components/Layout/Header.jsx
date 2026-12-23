@@ -12,28 +12,27 @@ export const Header = ({ onMenu }) => {
   const employeeRole = session?.userType?.replaceAll('_', ' ') || headerEmployee.role
 
   return (
-    <header className="sticky top-0 z-30 border-b border-orange-100 bg-white/85 px-4 py-3 shadow-sm shadow-orange-950/5 backdrop-blur-xl lg:px-6">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 lg:px-6">
       <div className="flex items-center justify-between gap-4">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <button
-          className="group relative grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-600 to-amber-500 text-white shadow-lg shadow-orange-200 ring-1 ring-orange-300 transition hover:-translate-y-0.5 hover:from-orange-700 hover:to-amber-600 hover:shadow-xl active:translate-y-0 lg:hidden"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-300 text-brand-navy hover:bg-slate-50 lg:hidden"
           onClick={onMenu}
           type="button"
           aria-label={t('Mở menu')}
         >
-          <span className="absolute -right-1 -top-1 h-4 w-4 rounded-full bg-white ring-2 ring-orange-500" />
           <Menu size={23} strokeWidth={2.6} />
         </button>
 
-        <div className="hidden lg:block">
-          <p className="text-xs font-black uppercase tracking-wide text-orange-600">Di-Ichi Employee</p>
-          <h1 className="text-xl font-black text-slate-950">{t('Chào mừng quay lại, {{name}}', { name: employeeName })}</h1>
+        <div className="hidden min-w-0 lg:block">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Di-Ichi Employee</p>
+          <h1 className="truncate text-xl font-semibold text-brand-navy">{t('Chào mừng quay lại, {{name}}', { name: employeeName })}</h1>
         </div>
 
-        <label className="relative hidden w-full max-w-xl md:block">
-          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-orange-400" size={18} />
+        <label className="relative ml-auto hidden min-w-0 max-w-sm flex-1 md:block">
+          <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
           <input
-            className="h-12 w-full rounded-2xl border border-orange-100 bg-orange-50/70 pl-11 pr-4 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-100"
+            className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 text-sm font-medium text-slate-700 outline-none transition placeholder:text-slate-600 focus:border-brand-hover focus:bg-white focus:ring-4 focus:ring-brand-hover/45"
             placeholder={t('Tìm công việc, thông báo, tài liệu...')}
           />
         </label>
@@ -43,11 +42,11 @@ export const Header = ({ onMenu }) => {
         <LanguageSwitcher className="hidden sm:inline-flex" showLabel={false} />
         <NotificationCenter />
 
-        <button className="flex min-h-12 items-center gap-3 rounded-2xl border border-orange-100 bg-white px-2 py-1.5 shadow-sm transition hover:bg-orange-50">
-          <img className="h-9 w-9 rounded-xl object-cover ring-2 ring-orange-100" src={headerEmployee.avatar} alt={employeeName} />
+        <button className="flex min-h-12 items-center gap-3 rounded-xl bg-white px-2 py-1.5 transition hover:bg-brand-soft">
+          <img className="h-9 w-9 rounded-xl object-cover ring-2 ring-slate-200" src={headerEmployee.avatar} alt={employeeName} />
           <div className="hidden max-w-40 text-left sm:block">
-            <p className="truncate text-sm font-black text-slate-900">{employeeName}</p>
-            <p className="truncate text-xs font-medium text-slate-500">{employeeRole}</p>
+            <p className="truncate text-sm font-semibold text-brand-navy">{employeeName}</p>
+            <p className="truncate text-xs font-medium text-slate-600">{employeeRole}</p>
           </div>
         </button>
       </div>

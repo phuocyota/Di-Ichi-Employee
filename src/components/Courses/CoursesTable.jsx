@@ -16,7 +16,7 @@ export const CoursesTable = ({ courses, onView }) => {
     {
       header: 'Thao tác',
       cell: ({ row }) => (
-        <button className="rounded-lg px-3 py-2 text-sm font-black text-orange-600 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onView(row.original)}>
+        <button className="rounded-lg px-3 py-2 text-sm font-semibold text-brand-ink transition hover:bg-brand-soft hover:text-brand-navy" type="button" onClick={() => onView(row.original)}>
           {t('Xem chi tiết')}
         </button>
       ),

@@ -22,8 +22,8 @@ export const EnrollmentSummary = ({
   const classSeats = selectedClass ? getClassSeats(selectedClass.students) : null
 
   return (
-    <Card className="rounded-lg">
-      <h2 className="text-lg font-black text-slate-950">{t('Tóm tắt đề xuất')}</h2>
+    <Card>
+      <h2 className="text-lg font-semibold text-brand-navy">{t('Tóm tắt đề xuất')}</h2>
       <div className="mt-4 space-y-3">
         <Summary label={t('Khách hàng')} value={customerName || t('Chưa chọn')} badge={selectedCustomer?.level || t(selectedPotentialCandidate?.status || 'Mới')} />
         <Summary label={t('Thông tin đề xuất')} value={recommendationLabel} badge={selectedPotentialCandidate ? t('Ứng viên tiềm năng') : selectedCourse ? t('Khách hàng') : t('Chờ chọn')} />
@@ -40,12 +40,12 @@ export const EnrollmentSummary = ({
 }
 
 const Summary = ({ label, value, badge }) => (
-  <div className="grid min-h-[74px] items-center gap-3 rounded-lg border border-orange-100 p-3 sm:grid-cols-[150px_minmax(0,1fr)_128px_20px]">
+  <div className="grid min-h-[74px] items-center gap-3 rounded-lg border border-slate-200 p-3 sm:grid-cols-[150px_minmax(0,1fr)_128px_20px]">
     <div className="sm:col-span-2 sm:grid sm:grid-cols-[150px_minmax(0,1fr)] sm:items-center sm:gap-3">
-      <p className="text-xs font-black uppercase text-slate-400">{label}</p>
-      <p className="mt-1 min-w-0 font-black text-slate-950 sm:mt-0">{value}</p>
+      <p className="text-xs font-semibold uppercase text-slate-600">{label}</p>
+      <p className="mt-1 min-w-0 font-semibold text-brand-navy sm:mt-0">{value}</p>
     </div>
     <span className="justify-self-start sm:justify-self-end"><Badge tone="green">{badge}</Badge></span>
-    <ChevronRight size={16} className="hidden text-orange-500 sm:block" />
+    <ChevronRight size={16} className="hidden text-brand-ink sm:block" />
   </div>
 )

@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { ChevronRight, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import logo from '../../assets/logo/LOGO_Diichi.webp'
 import { LanguageSwitcher } from '../Common/LanguageSwitcher.jsx'
 import { cn } from '../../utils/cn.js'
@@ -24,34 +24,34 @@ export const Sidebar = ({ open, onClose }) => {
   return (
     <>
       <button
-        className={cn('fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-sm transition lg:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
+        className={cn('fixed inset-0 z-40 bg-brand-navy/45 transition lg:hidden', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
         onClick={onClose}
         aria-label={t('Đóng menu')}
       />
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-hidden border-r border-orange-100 bg-white shadow-2xl shadow-orange-950/10 transition lg:translate-x-0 lg:shadow-none',
+          'fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-hidden border-r border-slate-200 bg-white shadow-2xl shadow-brand-navy/10 transition lg:translate-x-0 lg:shadow-none',
           open ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        <div className="relative border-b border-orange-100 bg-gradient-to-br from-orange-50 via-white to-amber-50 px-5 py-5">
-          <div className="absolute right-4 top-4 rounded-full bg-orange-100 px-2 py-1 text-[10px] font-black uppercase tracking-wide text-orange-700">
+        <div className="relative border-b border-slate-200 bg-white px-5 py-2">
+          <div className="absolute right-4 top-4 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-600">
             Employee
           </div>
           <div className="flex items-center gap-3">
-            <div className="grid h-14 w-14 place-items-center rounded-3xl bg-white shadow-sm ring-1 ring-orange-100">
-              <img className="h-11 w-11 object-contain" src={logo} alt="Di-Ichi" />
+            <div className="grid h-14 w-14 place-items-center rounded-xl bg-white">
+              <img className="h-14 w-14 object-contain" src={logo} alt="Di-Ichi" />
             </div>
             <div>
-              <p className="text-xl font-black leading-tight text-slate-950">Di-Ichi</p>
-              <p className="text-xs font-bold text-orange-600">Employee Portal</p>
+              <p className="text-xl font-semibold leading-tight text-brand-navy">Di-Ichi</p>
+              <p className="text-xs font-bold text-slate-600">Employee Portal</p>
             </div>
           </div>
-          {/* <div className="mt-5 rounded-2xl border border-orange-100 bg-white/80 p-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-slate-400">Hôm nay</p>
-            <p className="mt-1 text-sm font-black text-slate-900">Sẵn sàng cho module mới</p>
-            <div className="mt-3 h-2 rounded-full bg-orange-100">
-              <div className="h-2 w-[36%] rounded-full bg-gradient-to-r from-orange-500 to-amber-400" />
+          {/* <div className="mt-5 rounded-2xl border border-slate-200 bg-white/80 p-3">
+            <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Hôm nay</p>
+            <p className="mt-1 text-sm font-semibold text-brand-navy">Sẵn sàng cho module mới</p>
+            <div className="mt-3 h-2 rounded-full bg-slate-100">
+              <div className="h-2 w-[36%] rounded-full bg-brand" />
             </div>
           </div> */}
         </div>
@@ -66,25 +66,22 @@ export const Sidebar = ({ open, onClose }) => {
                 onClick={onClose}
                 className={({ isActive }) =>
                   cn(
-                    'group relative flex min-h-12 items-center gap-3 rounded-2xl px-3 text-sm font-bold transition',
+                    'group relative flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium transition',
                     isActive
-                      ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-lg shadow-orange-200'
-                      : 'text-slate-600 hover:bg-orange-50 hover:text-orange-700',
+                      ? 'bg-brand-soft text-brand-ink inset-shadow-[3px_0_0_var(--color-brand)]'
+                      : 'text-slate-600 hover:bg-slate-50',
                   )
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <span className={cn('grid h-9 w-9 place-items-center rounded-xl transition', isActive ? 'bg-white/20' : 'bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-orange-600')}>
-                      <Icon size={18} />
-                    </span>
+                    <Icon size={18} className="mx-[9px] shrink-0" />
                     <span className="min-w-0 flex-1 truncate">{t(item.label)}</span>
                     {item.badge && (
-                      <span className={cn('rounded-full px-2 py-0.5 text-xs font-black', isActive ? 'bg-white/20 text-white' : 'bg-orange-100 text-orange-700')}>
+                      <span className={cn('rounded-full px-2 py-0.5 text-xs font-semibold', isActive ? 'text-brand-ink' : 'bg-slate-100 text-slate-600')}>
                         {item.badge}
                       </span>
                     )}
-                    {isActive && <ChevronRight size={16} className="shrink-0 text-white/90" />}
                   </>
                 )}
               </NavLink>
@@ -92,21 +89,21 @@ export const Sidebar = ({ open, onClose }) => {
           })}
         </nav>
 
-        <div className="border-t border-orange-100 p-3">
+        <div className="border-t border-slate-200 p-3">
           <LanguageSwitcher className="mb-3 flex w-full sm:hidden" />
           {/* <div className="rounded-2xl bg-slate-50 p-3">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-100 text-orange-700">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-600">
                 <Headphones size={18} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-black text-slate-900">Hỗ trợ nhân viên</p>
-                <p className="truncate text-xs text-slate-500">Employee Office</p>
+                <p className="truncate text-sm font-semibold text-brand-navy">Hỗ trợ nhân viên</p>
+                <p className="truncate text-xs text-slate-600">Employee Office</p>
               </div>
             </div>
           </div> */}
           <button
-            className="mt-3 flex min-h-12 w-full items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 px-3 text-sm font-black text-white shadow-lg shadow-orange-200 transition hover:-translate-y-0.5 hover:from-orange-700 hover:to-amber-600 hover:shadow-xl active:translate-y-0"
+            className="flex min-h-12 w-full items-center rounded-xl px-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
             onClick={handleLogout}
             type="button"
           >
@@ -116,7 +113,6 @@ export const Sidebar = ({ open, onClose }) => {
               </span>
               {t('Đăng xuất')}
             </span>
-            <span className="h-2 w-2 rounded-full bg-white/80" />
           </button>
         </div>
       </aside>

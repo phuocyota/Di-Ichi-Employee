@@ -18,13 +18,13 @@ export const AppointmentsTable = ({ appointments, onDelete, onEdit, onView }) =>
       header: 'Thao tác',
       cell: ({ row }) => (
         <div className="flex min-w-28 items-center gap-1">
-          <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onView(row.original)} aria-label={t('Xem lịch hẹn')}>
+          <button className="grid h-10 w-10 place-items-center rounded-lg text-slate-600 transition hover:bg-brand-soft hover:text-brand-ink" type="button" onClick={() => onView(row.original)} aria-label={t('Xem lịch hẹn')}>
             <Eye size={16} />
           </button>
-          <button className="grid h-8 w-8 place-items-center rounded-lg text-slate-500 transition hover:bg-orange-50 hover:text-orange-700" type="button" onClick={() => onEdit(row.original)} aria-label={t('Sửa lịch hẹn')}>
+          <button className="grid h-10 w-10 place-items-center rounded-lg text-slate-600 transition hover:bg-brand-soft hover:text-brand-ink" type="button" onClick={() => onEdit(row.original)} aria-label={t('Sửa lịch hẹn')}>
             <Pencil size={16} />
           </button>
-          <button className="grid h-8 w-8 place-items-center rounded-lg text-rose-500 transition hover:bg-rose-50 hover:text-rose-700" type="button" onClick={() => onDelete(row.original)} aria-label={t('Xóa lịch hẹn')}>
+          <button className="grid h-10 w-10 place-items-center rounded-lg text-rose-700 transition hover:bg-rose-50 hover:text-rose-700" type="button" onClick={() => onDelete(row.original)} aria-label={t('Xóa lịch hẹn')}>
             <Trash2 size={16} />
           </button>
         </div>

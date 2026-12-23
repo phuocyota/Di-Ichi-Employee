@@ -129,11 +129,11 @@ export const EnrollmentPage = () => {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <div>
-        <p className="text-sm font-bold text-orange-600">{t('Đăng ký khóa học')}</p>
-        <h1 className="mt-1 text-2xl font-black text-slate-950 md:text-3xl">{t('Quy trình đăng ký 5 bước')}</h1>
-        <p className="mt-2 text-sm text-slate-500">{t('Từ chọn khách hàng, gợi ý khóa học, chọn lớp, tính học phí đến hoàn tất đăng ký.')}</p>
+        <p className="text-sm font-bold text-brand-ink">{t('Đăng ký khóa học')}</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-navy md:text-3xl">{t('Quy trình đăng ký 5 bước')}</h1>
+        <p className="mt-2 text-sm text-slate-600">{t('Từ chọn khách hàng, gợi ý khóa học, chọn lớp, tính học phí đến hoàn tất đăng ký.')}</p>
       </div>
 
       <EnrollmentSteps steps={enrollmentSteps} />
