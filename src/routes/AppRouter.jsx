@@ -10,6 +10,7 @@ import { ClassesPage } from '../pages/Classes/ClassesPage.jsx'
 import { PlacementTestsPage } from '../pages/PlacementTests/PlacementTestsPage.jsx'
 import { ProfilePage } from '../pages/Profile/ProfilePage.jsx'
 import { AttendancePage } from '../pages/Attendance/AttendancePage.jsx'
+import { ShiftReportPage } from '../pages/ShiftReport/ShiftReportPage.jsx'
 import { WorkSchedulePage } from '../pages/WorkSchedule/WorkSchedulePage.jsx'
 import { StudentsPage } from '../pages/Students/StudentsPage.jsx'
 import { ProtectedRoute } from './ProtectedRoute.jsx'
@@ -23,6 +24,7 @@ export const router = createBrowserRouter([
       { path: '/dashboard', element: <DashboardPage /> },
       { path: '/cham-cong', element: <AttendancePage /> },
       { path: '/lich-lam-viec', element: <WorkSchedulePage /> },
+      { path: '/bao-cao-cuoi-ca', element: <ShiftReportPage /> },
       { path: '/ung-vien-tiem-nang', element: <PotentialCandidatesPage /> },
       { path: '/crm-khach-hang', element: <Navigate to="/ung-vien-tiem-nang" replace /> },
       { path: '/lich-goi', element: <Navigate to="/ung-vien-tiem-nang" replace /> },

@@ -30,6 +30,7 @@ export const menuItemData = [
   { label: 'Tổng quan', path: '/dashboard', icon: 'LayoutDashboard', badge: null },
   { label: 'Chấm công', path: '/cham-cong', icon: 'Fingerprint', badge: null },
   { label: 'Lịch làm việc', path: '/lich-lam-viec', icon: 'CalendarClock', badge: null },
+  { label: 'Báo cáo cuối ca', path: '/bao-cao-cuoi-ca', icon: 'ClipboardList', badge: null },
   { label: 'Ứng viên tiềm năng', path: '/ung-vien-tiem-nang', icon: 'UsersRound', badge: null },
   { label: 'Lịch hẹn', path: '/lich-hen', icon: 'CalendarDays', badge: null },
   { label: 'Khóa học', path: '/khoa-hoc', icon: 'BookOpen', badge: null },
